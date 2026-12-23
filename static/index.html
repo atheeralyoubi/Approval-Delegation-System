@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Approval Delegation</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- Login Screen -->
+<div id="loginView" class="login-layout">
+
+    <div class="login-hero">
+        <div class="brand">
+            <span class="mark">AD</span>
+            <div>
+                <strong data-i="title">Approval Delegation</strong>
+                <small data-i="portal">Employee services</small>
+            </div>
+        </div>
+
+        <div class="hero-copy">
+            <span class="eyebrow" data-i="prototype">
+                WORK SAMPLE · MVP
+            </span>
+
+            <h1 data-i="heroTitle">Keep work moving.</h1>
+
+            <p data-i="heroText">
+                Delegate approvals with confidence, even when a manager is away.
+            </p>
+        </div>
+
+        <div class="hero-foot" data-i="demoNotice">
+            Demonstration environment · Fictional employee data
+        </div>
+    </div>
+
+    <div class="login-side">
+
+        <button class="language ghost" onclick="changeLanguage()">
+            العربية
+        </button>
+
+        <section class="login-card">
+
+            <span class="eyebrow" data-i="welcome">WELCOME</span>
+
+            <h2 data-i="login">Sign in to your workspace</h2>
+
+            <p class="muted" data-i="loginHint">
+                Choose a demo account to explore the application.
+            </p>
+
+            <form id="loginForm">
+
+                <label for="username" data-i="username">
+                    Username
+                </label>
+
+                <select id="username">
+                    <option value="Ahmed">Ahmed</option>
+                    <option value="Khalid">Khalid</option>
+                    <option value="Sara">Sara</option>
+                </select>
+
+                <label for="password" data-i="password">
+                    Password
+                </label>
+
+                <input id="password" type="password" required>
+
+                <button class="primary wide" data-i="loginButton">
+                    Sign in
+                </button>
+
+            </form>
+
+            <p id="loginMessage" class="feedback" role="status"></p>
+
+            <div class="demo-hint">
+
+                <strong data-i="demoAccounts">Demo accounts</strong>
+
+                <div>
+                    <span data-i="Manager">Manager</span>
+                    <code>Ahmed / ahmed123</code>
+                </div>
+
+                <div>
+                    <span data-i="Manager">Manager</span>
+                    <code>Khalid / khalid123</code>
+                </div>
+
+                <div>
+                    <span data-i="Employee">Employee</span>
+                    <code>Sara / sara123</code>
+                </div>
+
+            </div>
+
+        </section>
+    </div>
+</div>
+
+
+<!-- Dashboard -->
+<div id="workspace" class="app" hidden>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="mark">AD</span>
+
+            <div>
+                <strong data-i="title">Approval Delegation</strong>
+                <small data-i="portal">Employee services</small>
+            </div>
+        </div>
+
+        <p class="nav-label" data-i="workspaceLabel">WORKSPACE</p>
+
+        <nav>
+
+            <a href="#overview" class="nav-link">
+                <span>◫</span>
+                <span data-i="overview">Overview</span>
+            </a>
+
+            <div id="managerNav">
+
+                <a href="#managerPanel" class="nav-link">
+                    <span>⇄</span>
+                    <span data-i="newDelegation">
+                        Create delegation
+                    </span>
+                </a>
+
+                <a href="#delegationsPanel" class="nav-link">
+                    <span>◷</span>
+                    <span data-i="delegations">Delegations</span>
+                </a>
+
+            </div>
+
+            <a href="#requestsPanel" class="nav-link">
+                <span>▤</span>
+
+                <span id="navRequests" data-i="approvals">
+                    Approvals inbox
+                </span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-foot">
+            <span class="dot"></span>
+            <span data-i="prototype">WORK SAMPLE · MVP</span>
+        </div>
+
+    </aside>
+
+
+    <div class="content">
+
+        <!-- Top Bar -->
+        <header class="topbar">
+
+            <div>
+                <div class="muted breadcrumb" data-i="portal">
+                    Employee services
+                </div>
+
+                <strong id="dashboardTitle"></strong>
+            </div>
+
+            <div class="top-actions">
+
+                <button class="language ghost" onclick="changeLanguage()">
+                    العربية
+                </button>
+
+                <div class="profile">
+
+                    <span id="avatar" class="avatar"></span>
+
+                    <div>
+                        <strong id="currentUser"></strong>
+                        <small id="currentRole"></small>
+                    </div>
+
+                </div>
+
+                <button class="ghost" onclick="logout()" data-i="logout">
+                    Sign out
+                </button>
+
+            </div>
+        </header>
+
+
+        <main id="overview">
+
+            <!-- Welcome Banner -->
+            <section class="banner">
+
+                <div>
+                    <span class="eyebrow" data-i="overview">
+                        Overview
+                    </span>
+
+                    <h1 id="greeting"></h1>
+                    <p id="dashboardSubtitle"></p>
+                </div>
+
+                <div class="banner-symbol">⇄</div>
+
+            </section>
+
+            <!-- Statistics -->
+            <div id="stats" class="stats"></div>
+
+            <p id="message" class="feedback" role="status"></p>
+
+
+            <!-- Test Date -->
+            <section id="testPanel" class="panel test-panel">
+
+                <div>
+
+                    <div class="section-kicker" data-i="demoMode">
+                        DEMO MODE
+                    </div>
+
+                    <h2 data-i="testDate">Test date</h2>
+
+                    <p class="muted" data-i="testHint">
+                        Change the date to test delegation validity.
+                    </p>
+
+                </div>
+
+                <div class="test-controls">
+
+                    <input id="testDate"
+                           class="date-input"
+                           type="date"
+                           value="2027-01-04"
+                           dir="ltr"
+                           required>
+
+                    <button class="secondary" id="applyDate" data-i="apply">
+                        Apply
+                    </button>
+
+                </div>
+
+                <div class="presets">
+
+                    <button class="chip"
+                            data-date="2027-01-02"
+                            data-i="before">
+                        Before · Jan 2
+                    </button>
+
+                    <button class="chip"
+                            data-date="2027-01-04"
+                            data-i="during">
+                        During · Jan 4
+                    </button>
+
+                    <button class="chip"
+                            data-date="2027-01-07"
+                            data-i="after">
+                        Return · Jan 7
+                    </button>
+
+                </div>
+
+                <small class="muted" data-i="presetHint">
+                    Presets assume a Jan 3–7, 2027 delegation.
+                </small>
+
+            </section>
+
+
+            <div class="manager-grid" id="managerGrid">
+
+                <!-- Create Delegation -->
+                <section class="panel" id="managerPanel">
+
+                    <div class="section-head">
+
+                        <div class="section-icon">⇄</div>
+
+                        <div>
+                            <h2 data-i="newDelegation">
+                                Create delegation
+                            </h2>
+
+                            <p class="muted" data-i="createHint">
+                                Assign another manager for a specific period.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <form id="delegationForm">
+
+                        <label for="delegate" data-i="delegate">
+                            Delegate manager
+                        </label>
+
+                        <select id="delegate" required></select>
+
+                        <div class="date-grid">
+
+                            <div>
+                                <label for="startDate" data-i="start">
+                                    Start date
+                                </label>
+
+                                <input id="startDate"
+                                       class="date-input"
+                                       type="date"
+                                       dir="ltr"
+                                       required>
+                            </div>
+
+                            <div>
+                                <label for="returnDate" data-i="returnDate">
+                                    Return date
+                                </label>
+
+                                <input id="returnDate"
+                                       class="date-input"
+                                       type="date"
+                                       dir="ltr"
+                                       required>
+                            </div>
+
+                        </div>
+
+                        <p class="field-hint" data-i="dateRule">
+                            The return date is not included in the delegation period.
+                        </p>
+
+                        <button class="primary wide" data-i="save">
+                            Save delegation
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+                <!-- Delegations -->
+                <section class="panel" id="delegationsPanel">
+
+                    <div class="section-head">
+
+                        <div class="section-icon">◷</div>
+
+                        <div>
+                            <h2 data-i="delegations">
+                                Delegations
+                            </h2>
+
+                            <p class="muted" data-i="delegationHint">
+                                Incoming and outgoing assignments.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div id="delegations" class="records"></div>
+
+                </section>
+
+            </div>
+
+
+            <!-- Approval Requests -->
+            <section id="requestsPanel" class="panel">
+
+                <div class="section-head">
+
+                    <div class="section-icon">▤</div>
+
+                    <div>
+                        <h2 id="approvalsTitle" data-i="approvals">
+                            Approvals inbox
+                        </h2>
+
+                        <p class="muted" id="requestsHint"></p>
+                    </div>
+
+                </div>
+
+                <div id="approvals" class="records"></div>
+
+            </section>
+
+            <footer data-i="demoNotice">
+                Demonstration environment · Fictional employee data
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13"></script>
+<script src="/static/script.js"></script>
+
+</body>
+</html>
